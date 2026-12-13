@@ -1,0 +1,39 @@
+#!/bin/bash
+set -euo pipefail
+
+cleanup=false
+verbose=()
+
+usage() {
+  cat <<EOF
+Usage: ${0##*/} [OPTIONS]
+  -h, --help      Display this help message
+  -v, --verbose   Show detailed output
+  -c, --cleanup   Run port reclaim afterwards
+EOF
+}
+
+while [ $# -gt 0 ]; do
+  case $1 in
+    -h | --help) usage; exit 0 ;;
+    -v | --verbose) verbose=(-v) ;;
+    -c | --cleanup) cleanup=true ;;
+    *) echo "Invalid option: $1" >&2; usage >&2; exit 1 ;;
+  esac
+  shift
+done
+
+if ! command -v port >/dev/null; then
+  echo "MacPorts' port command was not found. Is /opt/local/bin on your PATH?" >&2
+  exit 1
+fi
+
+# ${arr[@]+...} avoids an "unbound variable" error in macOS's bash 3.2
+sudo port ${verbose[@]+"${verbose[@]}"} selfupdate
+sudo port ${verbose[@]+"${verbose[@]}"} upgrade outdated
+
+if [ "$cleanup" = true ]; then
+  sudo port ${verbose[@]+"${verbose[@]}"} reclaim
+fi
+
+echo "Done!"
