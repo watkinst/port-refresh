@@ -11,7 +11,7 @@ Creating an easy way to keep MacPorts and everything installed with it up-to-dat
 
 ## Requirements
 - macOS
-- [MacPorts](https://www.macports.org), with `/opt/local/bin` on your `PATH`
+- [MacPorts](https://www.macports.org). If it isn't installed in the default `/opt/local`, its `bin` directory must be on your `PATH`
 - An account that can use `sudo`
 
 MacPorts still works on Intel Macs, which Homebrew no longer supports. Some ports may be built from source, which can be slow. If you use an Apple silicon Mac and prefer [Homebrew](https://brew.sh), see [Brew-Refresh](https://github.com/watkinst/brew-refresh) instead.

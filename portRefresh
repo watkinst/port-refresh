@@ -23,8 +23,13 @@ while [ $# -gt 0 ]; do
   shift
 done
 
+# MacPorts' default location may be missing from PATH, e.g. in non-login shells
+if ! command -v port >/dev/null && [ -x /opt/local/bin/port ]; then
+  export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+fi
+
 if ! command -v port >/dev/null; then
-  echo "MacPorts' port command was not found. Is /opt/local/bin on your PATH?" >&2
+  echo "MacPorts' port command was not found. Is MacPorts installed and on your PATH?" >&2
   exit 1
 fi
 
