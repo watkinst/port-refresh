@@ -40,5 +40,7 @@ If any step fails, the script stops and exits with a non-zero status.
 - `-v | --verbose` - Show detailed output
 - `-c | --cleanup` - Run `port reclaim` afterwards, which finds files and ports you no longer need
 
+Short flags can be combined, as in `portRefresh -vc`.
+
 ## License
 [MIT License](LICENSE)

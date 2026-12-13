@@ -18,6 +18,8 @@ while [ $# -gt 0 ]; do
     -h | --help) usage; exit 0 ;;
     -v | --verbose) verbose=(-v) ;;
     -c | --cleanup) cleanup=true ;;
+    # Split combined short flags, e.g. -vc into -v -c
+    -[!-]?*) set -- "${1:0:2}" "-${1:2}" "${@:2}"; continue ;;
     *) echo "Invalid option: $1" >&2; usage >&2; exit 1 ;;
   esac
   shift
